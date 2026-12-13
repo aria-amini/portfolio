@@ -35,9 +35,9 @@ experience:
           # TODO(aria): Confirm "Azure Copilot" is the right public name.
           # TODO(aria): Add scale (executions/day, users, or peak concurrency).
           - >-
-            Designed a `Python` service with `FastAPI` to run untrusted,
-            AI-generated infrastructure code in isolated containers on
-            `Kubernetes`.
+            Designed the sandbox for infrastructure code Azure Copilot generated
+            for customers. Built the service in `Python` with `FastAPI` and
+            isolated workloads in `Kubernetes` containers.
           - >-
             Limited each container’s permissions, network access, runtime, and
             resource use. Isolated secrets, sanitized inputs, and ran code
@@ -101,7 +101,13 @@ projects:
       *~2K visits/month*.
 
 skills:
-  AI development: [Testing and sandboxing generated code, Claude Code, Codex]
+  AI coding agents:
+    [
+      Claude Code,
+      Codex,
+      Parallel tasks in Git worktrees,
+      Cross-model code review,
+    ]
   Languages: [Python, Go, TypeScript, Java, 'SQL (PostgreSQL)']
   Frameworks: [FastAPI, Spring Boot, React, TanStack Start]
   Infrastructure:
