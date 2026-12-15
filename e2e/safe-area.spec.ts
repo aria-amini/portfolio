@@ -87,7 +87,10 @@ for (const area of orientations) {
 		await page.keyboard.press('Enter')
 		await expect(page.locator('main')).toBeFocused()
 
+		// Let the skip link finish scrolling before the dialog locks the page.
+		await page.waitForFunction(() => window.scrollY === 0)
 		await page.getByRole('link', { name: 'View resume', exact: true }).click()
+		await page.mouse.move(0, 0)
 		const dialog = page.getByRole('dialog', { name: 'Resume', exact: true })
 		await expect(dialog).toBeVisible()
 		const preview = dialog.getByRole('img', { name: 'Aria Amini resume' })

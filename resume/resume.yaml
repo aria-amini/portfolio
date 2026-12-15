@@ -19,73 +19,79 @@ contact:
       url: https://github.com/aria-amini
 
 summary: >-
-  Software engineer with 8 years across cloud infrastructure, AI developer
-  tooling, and full-stack web. Most recently at Microsoft Azure, sole owner of a
-  production service from design through on-call.
+  I’m a software engineer with eight years of experience building developer
+  tools, cloud services, and web applications. At Microsoft, I was the sole
+  owner of Azure Copilot’s code execution service, from the initial design
+  through on-call support in production.
 
-# A company with several roles lists them under `roles`, and only the roles
-# carry dates. A company with one role gives `role` and `bullets` directly.
 experience:
   - company: Microsoft Azure
     roles:
       - title: Software Engineer II
         start: 2023-09
+        # TODO(aria): Verify the Microsoft end date (Sep vs Oct 2026).
         end: 2026-10
         bullets:
+          # TODO(aria): Confirm "Azure Copilot" is the right public name.
+          # TODO(aria): Add scale (executions/day, users, or peak concurrency).
           - >-
-            Sole owner of the `Python/FastAPI` execution layer behind a
-            customer-facing Copilot chatbot: ran untrusted, LLM-generated
-            infrastructure code in containerized sandboxes on `Kubernetes`.
+            Designed the sandbox for infrastructure code Azure Copilot generated
+            for customers. Built the service in `Python` with `FastAPI` and
+            isolated workloads in `Kubernetes` containers.
           - >-
-            Hardened it with defense in depth: least-privilege identities,
-            network isolation, non-root read-only containers, resource limits
-            and timeouts, isolated secrets, and input sanitization.
+            Limited each container’s permissions, network access, runtime, and
+            resource use. Isolated secrets, sanitized inputs, and ran code
+            without root access on a read-only filesystem.
+          # TODO(aria): Add the number of golden test cases.
           - >-
-            Operated it in production, including on-call, with
-            `Terraform`/`FluxCD` deploys and `Grafana` monitoring;
-            `Kafka`-queued retries prevented lost jobs, and heavy parsing ran on
-            a separately scaled worker pool.
+            Built a CI test suite to catch errors in Copilot’s `Bicep` templates
+            before release. Using prompts selected with product managers, it
+            compiled each template and compared the changes predicted by Azure’s
+            what-if tool. The team went from failing nearly every test to
+            passing the full suite.
+          # TODO(aria): Add uptime, p95 latency, or job volume if known.
           - >-
-            Built the CI harness that gated changes to Copilot's `Bicep`
-            generation: golden prompts defined with PMs, each output compiled,
-            run through an Azure what-if deployment, and diffed. The team used
-            it to go from failing nearly every case to passing the full set.
+            Deployed the service with `Terraform` and `FluxCD` and monitored it
+            in `Grafana`. Queued retries in `Kafka` to prevent lost jobs and ran
+            heavy parsing on a worker pool that scaled independently.
           - >-
-            Shipped a terminal tutorial (`Go`, `Bubble Tea`) that lets users run
-            Microsoft Learn examples in a sandbox; accounts that finished it
-            were *~20% more likely* to stay on Azure than a control group.
+            Shipped a terminal tutorial (`Go`, `Bubble Tea`) for trying
+            Microsoft Learn examples in a sandbox. Accounts that completed it
+            were *~20% more likely* to stay on Azure than those in a control
+            group.
       - title: Software Engineer I
         start: 2021-12
         end: 2023-09
         bullets:
           - >-
-            Wrote a `TypeScript/React` plugin that visualizes nested Azure
-            network topologies; its layout algorithm was *adopted by multiple
-            Azure teams* as a generic renderer.
+            Built a `React` plugin in `TypeScript` to map nested Azure networks.
+            *Multiple Azure teams* adopted its layout algorithm for their own
+            visualizations.
           - >-
-            Set up one-click `VS Code` debugging across a ~40-extension
-            micro-frontend repo, launching `Chrome` with synced breakpoints.
-            Presented it to the org and added the guide to cross-team onboarding
-            docs.
+            Set up one-click debugging in `VS Code` for ~40 extensions, with
+            breakpoints synced to `Chrome`. Demonstrated the setup and added it
+            to onboarding guides for other teams.
 
   - company: Cirrus Logic
-    role: Software Engineer
-    start: 2020-01
-    end: 2021-12
-    bullets:
-      - >-
-        Built `Java` desktop tools that let a team of hardware engineers read
-        and write chip registers and visualize signal data while debugging audio
-        chips used in iPhones and AirPods.
+    roles:
+      - title: Software Engineer
+        start: 2020-01
+        end: 2021-12
+        bullets:
+          - >-
+            Built `Java` desktop tools for engineers debugging audio chips used
+            in iPhones and AirPods. The tools let them read and write chip
+            registers and visualize signal data.
 
   - company: American Express
-    role: Software Engineer
-    start: 2018-07
-    end: 2019-12
-    bullets:
-      - >-
-        Co-built an automated card processing pipeline (`Java`, `Spring Boot`,
-        `PostgreSQL`) that replaced a manual legacy application.
+    roles:
+      - title: Software Engineer
+        start: 2018-07
+        end: 2019-12
+        bullets:
+          - >-
+            Co-built a `Java` pipeline with `Spring Boot` and `PostgreSQL` to
+            automate manual card processing.
 
 projects:
   - name: imdbgraph.org
@@ -95,19 +101,19 @@ projects:
       *~2K visits/month*.
 
 skills:
+  AI coding agents:
+    [
+      Claude Code,
+      Codex,
+      Parallel tasks in Git worktrees,
+      Cross-model code review,
+    ]
   Languages: [Python, Go, TypeScript, Java, 'SQL (PostgreSQL)']
   Frameworks: [FastAPI, Spring Boot, React, TanStack Start]
   Infrastructure:
     [Kubernetes, Docker, Kafka, Terraform, Bicep, FluxCD, Grafana, Azure, AWS]
-  AI workflow:
-    [
-      Claude Code,
-      Codex,
-      parallel agents in git worktrees,
-      cross-model adversarial review,
-    ]
 
 education:
   - degree: B.S. Computer Science
     school: LSU New Orleans
-    details: GPA 3.9, magna cum laude
+    details: Minor in Mathematics · GPA 3.9, magna cum laude

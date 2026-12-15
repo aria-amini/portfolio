@@ -99,22 +99,15 @@
   list(..entry.bullets.map(rich))
 }
 #for job in data.experience {
-  if "roles" in job {
-    block(below: 1.35em)[
-      #company-name(job)
-      #for role in job.roles {
-        block(breakable: false, above: 0.85em)[
-          #heading-line(emph(role.title), period(role))
-          #bullets(role)
-        ]
-      }
-    ]
-  } else {
-    block(breakable: false, below: 1.35em)[
-      #heading-line([#company-name(job)#separator#job.role], period(job))
-      #bullets(job)
-    ]
-  }
+  block(below: 1.35em)[
+    #company-name(job)
+    #for role in job.roles {
+      block(breakable: false, above: 0.85em)[
+        #heading-line(emph(role.title), period(role))
+        #bullets(role)
+      ]
+    }
+  ]
 }
 
 #section("Projects")
