@@ -101,13 +101,6 @@ projects:
       *~2K visits/month*.
 
 skills:
-  AI coding agents:
-    [
-      Claude Code,
-      Codex,
-      Parallel tasks in Git worktrees,
-      Cross-model code review,
-    ]
   Languages: [Python, Go, TypeScript, Java, 'SQL (PostgreSQL)']
   Frameworks: [FastAPI, Spring Boot, React, TanStack Start]
   Infrastructure:
