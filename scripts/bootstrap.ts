@@ -1,4 +1,5 @@
 import { spawnSync } from 'node:child_process'
+import { writeFileSync } from 'node:fs'
 import { basename, resolve } from 'node:path'
 import { setTimeout } from 'node:timers/promises'
 
@@ -29,16 +30,6 @@ function run(command: string, args: string[], capture = false): string {
 	return result.stdout?.trim() ?? ''
 }
 
-function requireCommand(command: string, installHint: string) {
-	const lookup = spawnSync('sh', ['-c', 'command -v "$0"', command], {
-		stdio: 'ignore',
-	})
-
-	if (lookup.status !== 0) {
-		throw new Error(`${command} is not on PATH. ${installHint}`)
-	}
-}
-
 async function bootstrap() {
 	const args = process.argv.slice(2)
 
@@ -57,12 +48,6 @@ async function bootstrap() {
 
 		return
 	}
-
-	// pitchfork-register ships with the dotfiles, not with mise, so check it before any step runs.
-	requireCommand(
-		'pitchfork-register',
-		'Install it from the dotfiles with `chezmoi apply ~/.local/bin/pitchfork-register`.',
-	)
 
 	const verbose =
 		args[0] === '--verbose' || process.env.usage_verbose === 'true'
@@ -123,7 +108,15 @@ async function bootstrap() {
 		'true',
 		'--global',
 	])
-	step('Register workspace URL', 'pitchfork-register', [
+	// Without its own namespace, a same-named worktree of another app would share
+	// this one's dev server.
+	writeFileSync(
+		resolve(root, 'pitchfork.local.toml'),
+		`namespace = "${slug}"\n`,
+	)
+	step('Register workspace URL', 'pitchfork', [
+		'proxy',
+		'add',
 		slug,
 		'--daemon',
 		'dev',
